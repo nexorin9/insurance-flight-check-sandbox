@@ -1,0 +1,136 @@
+{
+  "category": "charge_mapping",
+  "description": "收费项目映射规则库",
+  "version": "1.0",
+  "effective_date": "2024-01-01",
+  "rules": [
+    {
+      "rule_id": "C-2023-001",
+      "category": "charge_mapping",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "equals",
+        "value": "C016"
+      },
+      "action": {
+        "risk_level": "high",
+        "rule_article": "M-2024-015",
+        "description": "手术耗材计费项目对应错误：手术耗材只能计入门诊手术费，不得计入检查费"
+      }
+    },
+    {
+      "rule_id": "C-2023-002",
+      "category": "charge_mapping",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "in",
+        "value": ["C001", "C002", "C003"]
+      },
+      "action": {
+        "risk_level": "low",
+        "rule_article": "M-2023-001",
+        "description": "常规检查项目收费映射正确性复核"
+      }
+    },
+    {
+      "rule_id": "C-2023-003",
+      "category": "charge_mapping",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "equals",
+        "value": "C004"
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "M-2023-002",
+        "description": "检验项目与耗材绑定规则：检验材料费应包含在检验项目费用中"
+      }
+    },
+    {
+      "rule_id": "C-2023-004",
+      "category": "charge_mapping",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "equals",
+        "value": "C017"
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "M-2023-003",
+        "description": "影像检查与造影剂联合使用规则"
+      }
+    },
+    {
+      "rule_id": "C-2024-001",
+      "category": "charge_mapping",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "in",
+        "value": ["C005", "C006", "C007"]
+      },
+      "action": {
+        "risk_level": "low",
+        "rule_article": "M-2024-001",
+        "description": "药品调剂费与药品费用分开计算规则"
+      }
+    },
+    {
+      "rule_id": "C-2024-002",
+      "category": "charge_mapping",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "quantity",
+        "operator": ">",
+        "value": 50
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "M-2024-002",
+        "description": "大额一次性耗材计费需复核"
+      }
+    },
+    {
+      "rule_id": "C-2024-003",
+      "category": "charge_mapping",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "equals",
+        "value": "C018"
+      },
+      "action": {
+        "risk_level": "high",
+        "rule_article": "M-2024-003",
+        "description": "康复治疗项目计费需配套康复评估记录"
+      }
+    },
+    {
+      "rule_id": "C-2024-004",
+      "category": "charge_mapping",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "in",
+        "value": ["C019", "C020", "C021", "C022"]
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "M-2024-004",
+        "description": "中医治疗项目计费规则"
+      }
+    }
+  ]
+}

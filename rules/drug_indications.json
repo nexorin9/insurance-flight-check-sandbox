@@ -1,0 +1,168 @@
+{
+  "category": "drug_indications",
+  "description": "药品适应证规则库",
+  "version": "1.0",
+  "effective_date": "2024-01-01",
+  "rules": [
+    {
+      "rule_id": "D-2023-001",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "drug_code",
+        "operator": "starts_with",
+        "value": "D001"
+      },
+      "action": {
+        "risk_level": "high",
+        "rule_article": "J-2023-003",
+        "description": "中药注射剂超适应证使用：仅限指定的适应证科室使用，超范围使用视为违规"
+      }
+    },
+    {
+      "rule_id": "D-2023-002",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "drug_code",
+        "operator": "starts_with",
+        "value": "D002"
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "J-2023-004",
+        "description": "抗菌药物使用需有感染指征，无指征使用视为违规"
+      }
+    },
+    {
+      "rule_id": "D-2023-003",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "quantity",
+        "operator": ">",
+        "value": 20
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "J-2023-005",
+        "description": "单次就诊药品数量超过20单位需复核"
+      }
+    },
+    {
+      "rule_id": "D-2024-001",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "drug_code",
+        "operator": "in",
+        "value": ["D005", "D006", "D007"]
+      },
+      "action": {
+        "risk_level": "high",
+        "rule_article": "J-2024-001",
+        "description": "重点监控药品需单独申报，不可在普通收费中混合计费"
+      }
+    },
+    {
+      "rule_id": "D-2024-002",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "order_date",
+        "operator": "before",
+        "value": "2024-01-01"
+      },
+      "action": {
+        "risk_level": "low",
+        "rule_article": "J-2024-002",
+        "description": "历史数据追溯仅作参考，不作为违规判定的依据"
+      }
+    },
+    {
+      "rule_id": "D-2024-003",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "drug_code",
+        "operator": "equals",
+        "value": "D013"
+      },
+      "action": {
+        "risk_level": "high",
+        "rule_article": "J-2024-003",
+        "description": "靶向药物使用前需进行基因检测，无检测报告视为超适应证"
+      }
+    },
+    {
+      "rule_id": "D-2024-004",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "drug_code",
+        "operator": "equals",
+        "value": "D014"
+      },
+      "action": {
+        "risk_level": "high",
+        "rule_article": "J-2024-004",
+        "description": "免疫治疗药物仅限指定科室和指定适应证使用"
+      }
+    },
+    {
+      "rule_id": "D-2024-005",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "quantity",
+        "operator": ">=",
+        "value": 30
+      },
+      "action": {
+        "risk_level": "low",
+        "rule_article": "J-2024-005",
+        "description": "长期用药患者单次处方量可适当延长，但需在病历中注明"
+      }
+    },
+    {
+      "rule_id": "D-2024-006",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "drug_code",
+        "operator": "in",
+        "value": ["D009", "D010", "D011"]
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "J-2024-006",
+        "description": "辅助用药需与主要治疗药物配合使用，单独自行使用视为不合理"
+      }
+    },
+    {
+      "rule_id": "D-2024-007",
+      "category": "drug_indications",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "order_date",
+        "operator": "between",
+        "value": ["2025-01-01", "2025-12-31"]
+      },
+      "action": {
+        "risk_level": "low",
+        "rule_article": "J-2024-007",
+        "description": "2025年医保目录调整过渡期，部分药品使用规则可能发生变化"
+      }
+    }
+  ]
+}

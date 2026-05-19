@@ -1,0 +1,120 @@
+{
+  "category": "service_compliance",
+  "description": "服务项目合规规则库",
+  "version": "1.0",
+  "effective_date": "2024-01-01",
+  "rules": [
+    {
+      "rule_id": "S-2023-001",
+      "category": "service_compliance",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "equals",
+        "value": "C008"
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "N-2023-001",
+        "description": "护理服务收费需有医嘱记录，无医嘱不得计费"
+      }
+    },
+    {
+      "rule_id": "S-2023-002",
+      "category": "service_compliance",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "equals",
+        "value": "C009"
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "N-2023-002",
+        "description": "手术配套服务收费需在手术记录中有对应条目"
+      }
+    },
+    {
+      "rule_id": "S-2023-003",
+      "category": "service_compliance",
+      "version": "1.0",
+      "effective_date": "2024-01-01",
+      "condition": {
+        "field": "order_date",
+        "operator": "weekend",
+        "value": true
+      },
+      "action": {
+        "risk_level": "low",
+        "rule_article": "N-2023-003",
+        "description": "周末急诊服务需单独标注"
+      }
+    },
+    {
+      "rule_id": "S-2024-001",
+      "category": "service_compliance",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "in",
+        "value": ["C010", "C011", "C012"]
+      },
+      "action": {
+        "risk_level": "low",
+        "rule_article": "N-2024-001",
+        "description": "门诊服务包计费规则：服务包内项目不得单独计费"
+      }
+    },
+    {
+      "rule_id": "S-2024-002",
+      "category": "service_compliance",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "quantity",
+        "operator": "<",
+        "value": 1
+      },
+      "action": {
+        "risk_level": "medium",
+        "rule_article": "N-2024-002",
+        "description": "服务数量需为正数，0或负数视为异常"
+      }
+    },
+    {
+      "rule_id": "S-2024-003",
+      "category": "service_compliance",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "order_date",
+        "operator": "holiday",
+        "value": true
+      },
+      "action": {
+        "risk_level": "low",
+        "rule_article": "N-2024-003",
+        "description": "节假日医疗服务收费标准需核对"
+      }
+    },
+    {
+      "rule_id": "S-2024-004",
+      "category": "service_compliance",
+      "version": "1.0",
+      "effective_date": "2024-06-01",
+      "condition": {
+        "field": "charge_item_code",
+        "operator": "equals",
+        "value": "C015"
+      },
+      "action": {
+        "risk_level": "high",
+        "rule_article": "N-2024-004",
+        "description": "特殊医疗服务项目需经医务处审批后方可计费"
+      }
+    }
+  ]
+}
